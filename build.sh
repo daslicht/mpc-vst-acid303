@@ -18,6 +18,7 @@ ZIG="${ZIG:-$(command -v zig || echo "$HOME/.local/zig/zig-x86_64-linux-0.14.1/z
 NAME="Acid-303"; UID_="'A','3','0','3'"; UIDS=A303; SLUG=acid303
 if [ "${1:-}" = beta ]; then NAME="Acid-303 2 Beta"; UID_="'A','3','0','B'"; UIDS=A30B; SLUG=acid303beta; fi
 python3 tools/gen_params.py
+python3 tools/check_skin.py
 FLAGS=(-std=c++17 -pthread -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections
        -Wall -Wextra -O3 -ffast-math -fno-finite-math-only -I"$SDK/framework" -Isrc -Isrc/lemus
        -Wl,--gc-sections -Wl,-s -Wl,--version-script="$SDK/tools/exports.map")
