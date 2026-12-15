@@ -1147,7 +1147,47 @@
         }
       ]
     },
-    "replacementStrings": [],
+    "replacementStrings": [
+      {
+        "key": "Parameter 7",
+        "value": [
+          "SAW",
+          "SQUARE"
+        ]
+      },
+      {
+        "key": "Parameter 9",
+        "value": [
+          "HQ",
+          "AUTO",
+          "ECO"
+        ]
+      },
+      {
+        "key": "Parameter 18",
+        "value": [
+          "FAST",
+          "NORM",
+          "SLOW"
+        ]
+      },
+      {
+        "key": "Parameter 19",
+        "value": [
+          "2",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "key": "Parameter 20",
+        "value": [
+          "2",
+          "1",
+          "0"
+        ]
+      }
+    ],
     "info": {
       "version": 1,
       "type": "CompleteDescription"

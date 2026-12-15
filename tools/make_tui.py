@@ -338,11 +338,15 @@ def main(opt):
             preview(skin, tabs[-1], dict(values, kb_open=1.0), "My Acid Bass_").save(os.path.join(art.BUILD, "tui-keyboard.png"))
         if number == 0:   # the plugin browser's tile: the name and the first knobs
             again.crop((30, 30, 570, 250)).resize((270, 110), Image.LANCZOS).save(os.path.join(OUT, "browser_images", "soundsmode.png"))
+    # The switch parameters as discrete steps for the UI: the host only knows their step count from here (the data
+    # wheel, overlays, Q-Links, IndexedEnabling and a segment tap then use the exact steps 0 .. N-1).
+    replacements = [{"key": P(s["key"]), "value": list(PARAMS[s["key"]]["options"])}
+                    for s in sorted((s for page in pages for s in page.scene["switches"]), key=lambda s: LOCK.index(s["key"]))]
     tui = {"pageData": {"version": 1,
                         "componentDefinitions": {"version": 2, "importFiles": [],
                                                  "localComponentDefinitions": [overlay_def()] +
                                                  [{"key": k, "value": v} for k, v in skin.defs.items()]},
-                        "replacementStrings": [], "info": {"version": 1, "type": "CompleteDescription"}, "tabs": tabs}}
+                        "replacementStrings": replacements, "info": {"version": 1, "type": "CompleteDescription"}, "tabs": tabs}}
     with open(os.path.join(OUT, "TUI.json"), "w") as f:
         f.write(dump(tui) + "\n")
     with open(os.path.join(OUT, "Q-Links.json"), "w") as f:
