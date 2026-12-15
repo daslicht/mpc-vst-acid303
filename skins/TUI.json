@@ -69,7 +69,7 @@
           }
         },
         {
-          "key": "segment_0_2_96x44",
+          "key": "segment_0_2_96x48",
           "value": {
             "version": 2,
             "actions": [
@@ -105,8 +105,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_96x44.png",
-                    "offImage": "clear_96x44.png",
+                    "onImage": "clear_96x48.png",
+                    "offImage": "clear_96x48.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 2,
                     "handleName": "Data",
@@ -123,7 +123,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 96 44",
+                  "bounds": "0 0 96 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -131,7 +131,7 @@
           }
         },
         {
-          "key": "segment_1_2_96x44",
+          "key": "segment_1_2_96x48",
           "value": {
             "version": 2,
             "actions": [
@@ -167,8 +167,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_96x44.png",
-                    "offImage": "clear_96x44.png",
+                    "onImage": "clear_96x48.png",
+                    "offImage": "clear_96x48.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 2,
                     "handleName": "Data",
@@ -185,7 +185,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 96 44",
+                  "bounds": "0 0 96 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -193,7 +193,7 @@
           }
         },
         {
-          "key": "segment_0_3_118x32",
+          "key": "segment_0_3_118x48",
           "value": {
             "version": 2,
             "actions": [
@@ -229,8 +229,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x32.png",
-                    "offImage": "clear_118x32.png",
+                    "onImage": "clear_118x48.png",
+                    "offImage": "clear_118x48.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -247,7 +247,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 32",
+                  "bounds": "0 0 118 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -255,7 +255,7 @@
           }
         },
         {
-          "key": "segment_1_3_118x32",
+          "key": "segment_1_3_118x48",
           "value": {
             "version": 2,
             "actions": [
@@ -291,8 +291,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x32.png",
-                    "offImage": "clear_118x32.png",
+                    "onImage": "clear_118x48.png",
+                    "offImage": "clear_118x48.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -309,7 +309,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 32",
+                  "bounds": "0 0 118 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -317,7 +317,7 @@
           }
         },
         {
-          "key": "segment_2_3_118x32",
+          "key": "segment_2_3_118x48",
           "value": {
             "version": 2,
             "actions": [
@@ -353,8 +353,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x32.png",
-                    "offImage": "clear_118x32.png",
+                    "onImage": "clear_118x48.png",
+                    "offImage": "clear_118x48.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -371,7 +371,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 32",
+                  "bounds": "0 0 118 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -677,7 +677,7 @@
           }
         },
         {
-          "key": "segment_0_3_122x32",
+          "key": "segment_0_3_122x40",
           "value": {
             "version": 2,
             "actions": [
@@ -713,8 +713,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x32.png",
-                    "offImage": "clear_122x32.png",
+                    "onImage": "clear_122x40.png",
+                    "offImage": "clear_122x40.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -731,7 +731,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 32",
+                  "bounds": "0 0 122 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -739,7 +739,7 @@
           }
         },
         {
-          "key": "segment_1_3_122x32",
+          "key": "segment_1_3_122x40",
           "value": {
             "version": 2,
             "actions": [
@@ -775,8 +775,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x32.png",
-                    "offImage": "clear_122x32.png",
+                    "onImage": "clear_122x40.png",
+                    "offImage": "clear_122x40.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -793,7 +793,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 32",
+                  "bounds": "0 0 122 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -801,7 +801,7 @@
           }
         },
         {
-          "key": "segment_2_3_122x32",
+          "key": "segment_2_3_122x40",
           "value": {
             "version": 2,
             "actions": [
@@ -837,8 +837,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x32.png",
-                    "offImage": "clear_122x32.png",
+                    "onImage": "clear_122x40.png",
+                    "offImage": "clear_122x40.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -855,7 +855,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 32",
+                  "bounds": "0 0 122 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -863,7 +863,7 @@
           }
         },
         {
-          "key": "segment_0_3_85x32",
+          "key": "segment_0_3_85x40",
           "value": {
             "version": 2,
             "actions": [
@@ -899,8 +899,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x32.png",
-                    "offImage": "clear_85x32.png",
+                    "onImage": "clear_85x40.png",
+                    "offImage": "clear_85x40.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -917,7 +917,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 32",
+                  "bounds": "0 0 85 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -925,7 +925,7 @@
           }
         },
         {
-          "key": "segment_1_3_85x32",
+          "key": "segment_1_3_85x40",
           "value": {
             "version": 2,
             "actions": [
@@ -961,8 +961,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x32.png",
-                    "offImage": "clear_85x32.png",
+                    "onImage": "clear_85x40.png",
+                    "offImage": "clear_85x40.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -979,7 +979,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 32",
+                  "bounds": "0 0 85 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -987,7 +987,7 @@
           }
         },
         {
-          "key": "segment_2_3_85x32",
+          "key": "segment_2_3_85x40",
           "value": {
             "version": 2,
             "actions": [
@@ -1023,8 +1023,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x32.png",
-                    "offImage": "clear_85x32.png",
+                    "onImage": "clear_85x40.png",
+                    "offImage": "clear_85x40.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -1041,7 +1041,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 32",
+                  "bounds": "0 0 85 40",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1307,7 +1307,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_2_96x44",
+                "type": "segment_0_2_96x48",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1328,7 +1328,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "748 448 96 44",
+                "bounds": "748 444 96 48",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -1339,7 +1339,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_1_2_96x44",
+                "type": "segment_1_2_96x48",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1360,7 +1360,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "748 492 96 44",
+                "bounds": "748 492 96 48",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -1458,7 +1458,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_118x32",
+                "type": "segment_0_3_118x48",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1479,7 +1479,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1108 444 118 32",
+                "bounds": "1108 420 118 48",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -1490,7 +1490,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_1_3_118x32",
+                "type": "segment_1_3_118x48",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1511,7 +1511,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1108 476 118 32",
+                "bounds": "1108 468 118 48",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -1522,7 +1522,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_2_3_118x32",
+                "type": "segment_2_3_118x48",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1543,7 +1543,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1108 508 118 32",
+                "bounds": "1108 516 118 48",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3787,7 +3787,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_122x32",
+                "type": "segment_0_3_122x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3808,7 +3808,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "200 444 122 32",
+                "bounds": "200 432 122 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3819,7 +3819,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_1_3_122x32",
+                "type": "segment_1_3_122x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3840,7 +3840,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "200 476 122 32",
+                "bounds": "200 472 122 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3851,7 +3851,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_2_3_122x32",
+                "type": "segment_2_3_122x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3872,7 +3872,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "200 508 122 32",
+                "bounds": "200 512 122 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3970,7 +3970,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_85x32",
+                "type": "segment_0_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3991,7 +3991,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "360 444 85 32",
+                "bounds": "360 432 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4002,7 +4002,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_1_3_85x32",
+                "type": "segment_1_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4023,7 +4023,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "360 476 85 32",
+                "bounds": "360 472 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4034,7 +4034,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_2_3_85x32",
+                "type": "segment_2_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4055,7 +4055,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "360 508 85 32",
+                "bounds": "360 512 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4153,7 +4153,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_85x32",
+                "type": "segment_0_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4174,7 +4174,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "514 444 85 32",
+                "bounds": "514 432 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4185,7 +4185,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_1_3_85x32",
+                "type": "segment_1_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4206,7 +4206,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "514 476 85 32",
+                "bounds": "514 472 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4217,7 +4217,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_2_3_85x32",
+                "type": "segment_2_3_85x40",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4238,7 +4238,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "514 508 85 32",
+                "bounds": "514 512 85 40",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]

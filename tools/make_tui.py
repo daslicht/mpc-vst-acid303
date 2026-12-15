@@ -181,7 +181,7 @@ class Skin:
             kids.append(image(key, picture, "%d %d %d %d" % (s["x"] - w // 2, s["y"] - h // 2, w, h),
                               ind=["IndexedEnabling/%d/%d/%s" % (i, n, P(key))]))
         x0, x1 = s["touch"]
-        sw, sh = x1 - x0, 44 if n == 2 else 32
+        sw, sh = x1 - x0, s["row_h"]
         top = s["y"] - n * sh // 2
         for i in range(n):
             clear = self.clear(sw, sh)
