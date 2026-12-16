@@ -4,7 +4,8 @@
 Each tab is one background (the case tools/make_acid_skin.py renders, with the printing and the controls' shadows) and
 live widgets at the places tools/skin_pages.py gives them:
   knobs      a 64-frame film strip per size, transparent round the knob (1.0.2's knob, drawn by skin/make_skin.py)
-  switches   one picture per position of the toggle, under clear segments stacked over its travel (a tap picks)
+  switches   one picture per position of the toggle, under one focusable control over its touch rows: a tap picks a
+             position, the cursor keys focus it, the data wheel steps the choices and Enter opens the choice list
   keys       a button with 1.0.2's red keycap, off and on
   presets    SAVE and DELETE on both tabs; the naming keyboard, a page laid over either tab while kb_open = 1 (the
              controls under it are hidden, so no tap reaches them)
@@ -106,6 +107,7 @@ NO_FOCUS = {"version": 1, "backgroundColour": "00000000", "outlineColour": "0000
             "outlineThickness": 0.0}
 KNOB_ACTIONS = [act("Mouse Down", "Q-Link"), act("Double Click", "Show Overlay", "knob overlay", ""),
                 act("Enter Pressed", "Show Overlay", "knob overlay", "")]
+SWITCH_ACTIONS = [act("Mouse Down", "Q-Link"), act("Enter Pressed", "Show Overlay", "menu overlay", "Data")]
 
 
 def overlay_def():
@@ -114,6 +116,13 @@ def overlay_def():
              ("overlayType", "Knob With Header"), ("scaleType", "Linear"), ("polarityType", "Unipolar"),
              ("showMinusSign", True), ("handleName", "Data"))
     return {"key": "knob overlay", "value": component([entry("overlay", "KnobOverlay", ov, "0 0 1280 800", focus="Yes")], ignore=True)}
+
+
+def menu_overlay_def():
+    """The MPC's choice list (Enter on a focused switch); its rows are the parameter's replacementStrings."""
+    ov = Obj(("version", 1), ("version", 1), ("actions", [act("Focus Lost", "Focus Lost", handle="Focus Lost")]),
+             ("withNumbers", False), ("handleName", "Data"))
+    return {"key": "menu overlay", "value": component([entry("overlay", "MenuOverlay", ov, "0 0 1280 800", focus="Yes")], ignore=True)}
 
 
 class Skin:
@@ -170,7 +179,12 @@ class Skin:
         return [self.instance(name, k["key"], k["x"] - side // 2, k["y"] - side // 2, side, side, "Yes")]
 
     def switch(self, s):
-        """Pictures first (one shows at a time), then the segments that pick a position."""
+        """Pictures first (one shows at a time), then one focusable control over the touch rows.
+
+        The control is the SDK's radio-group pattern: acceptsHWFocus on the placed instance, an invisible Focus child
+        that shows WhenFocussed (no highlight, like the knobs and keys), one Button per position (a tap picks it); the
+        data wheel steps the choices through the replacementStrings, and Enter opens the choice list.
+        """
         key, n = s["key"], s["n"]
         positions = ["up", "down"] if n == 2 else ["up", "mid", "down"]
         kids = []
@@ -180,14 +194,19 @@ class Skin:
             picture = self.save(im.resize((w, h), Image.LANCZOS), "toggle_%s.png" % pos)
             kids.append(image(key, picture, "%d %d %d %d" % (s["x"] - w // 2, s["y"] - h // 2, w, h),
                               ind=["IndexedEnabling/%d/%d/%s" % (i, n, P(key))]))
-        x0, x1 = s["touch"]
-        sw, sh = x1 - x0, s["row_h"]
-        top = s["y"] - n * sh // 2
-        for i in range(n):
-            clear = self.clear(sw, sh)
-            name = self.define("segment_%d_%d_%dx%d" % (i, n, sw, sh), component(
-                [button(clear, clear, "0 0 %d %d" % (sw, sh), i, n)], actions=[act("Mouse Down", "Q-Link")]))
-            kids.append(self.instance(name, key, x0, top + i * sh, sw, sh))
+        rows = s["rows"]
+        x0 = min(r[0] for r in rows)
+        y0 = min(r[1] for r in rows)
+        x1 = max(r[0] + r[2] for r in rows)
+        y1 = max(r[1] + r[3] for r in rows)
+        name = "switch_" + "_".join("%dx%d" % (r[2], r[3]) for r in rows)
+        if name not in self.defs:
+            kids_def = [entry("focus", "Focus", NO_FOCUS, "0 0 %d %d" % (x1 - x0, y1 - y0), visible="WhenFocussed")]
+            for i, (rx, ry, rw, rh) in enumerate(rows):
+                clear = self.clear(rw, rh)
+                kids_def.append(button(clear, clear, "%d %d %d %d" % (rx - x0, ry - y0, rw, rh), i, n))
+            self.defs[name] = component(kids_def, actions=SWITCH_ACTIONS)
+        kids.append(self.instance(name, key, x0, y0, x1 - x0, y1 - y0, focus="Yes"))
         return kids
 
     def keycap(self, k):
@@ -344,7 +363,7 @@ def main(opt):
                     for s in sorted((s for page in pages for s in page.scene["switches"]), key=lambda s: LOCK.index(s["key"]))]
     tui = {"pageData": {"version": 1,
                         "componentDefinitions": {"version": 2, "importFiles": [],
-                                                 "localComponentDefinitions": [overlay_def()] +
+                                                 "localComponentDefinitions": [overlay_def(), menu_overlay_def()] +
                                                  [{"key": k, "value": v} for k, v in skin.defs.items()]},
                         "replacementStrings": replacements, "info": {"version": 1, "type": "CompleteDescription"}, "tabs": tabs}}
     with open(os.path.join(OUT, "TUI.json"), "w") as f:

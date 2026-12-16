@@ -69,7 +69,67 @@
           }
         },
         {
-          "key": "segment_0_2_96x48",
+          "key": "menu overlay",
+          "value": {
+            "version": 2,
+            "actions": [],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": true,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "overlay",
+                  "type": "MenuOverlay",
+                  "data": {
+                    "version": 1,
+                    "version": 1,
+                    "actions": [
+                      {
+                        "version": 1,
+                        "onAction": "Focus Lost",
+                        "handler": "Focus Lost",
+                        "handleName": "Focus Lost",
+                        "additionalData": ""
+                      }
+                    ],
+                    "withNumbers": false,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 1280 800",
+                  "additionalInvalidatingHandles": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "switch_158x80_158x80",
           "value": {
             "version": 2,
             "actions": [
@@ -79,6 +139,13 @@
                 "handler": "Q-Link",
                 "handleName": "Data",
                 "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
               }
             ],
             "backgroundData": {
@@ -101,12 +168,40 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 158 160",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Button",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_96x48.png",
-                    "offImage": "clear_96x48.png",
+                    "onImage": "clear_158x80.png",
+                    "offImage": "clear_158x80.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 2,
                     "handleName": "Data",
@@ -123,42 +218,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 96 48",
+                  "bounds": "0 0 158 80",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_1_2_96x48",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -167,8 +230,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_96x48.png",
-                    "offImage": "clear_96x48.png",
+                    "onImage": "clear_158x80.png",
+                    "offImage": "clear_158x80.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 2,
                     "handleName": "Data",
@@ -185,7 +248,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 96 48",
+                  "bounds": "0 80 158 80",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -193,7 +256,7 @@
           }
         },
         {
-          "key": "segment_0_3_118x48",
+          "key": "switch_158x56_158x48_158x56",
           "value": {
             "version": 2,
             "actions": [
@@ -203,6 +266,13 @@
                 "handler": "Q-Link",
                 "handleName": "Data",
                 "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
               }
             ],
             "backgroundData": {
@@ -225,12 +295,40 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 158 160",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Button",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x48.png",
-                    "offImage": "clear_118x48.png",
+                    "onImage": "clear_158x56.png",
+                    "offImage": "clear_158x56.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -247,42 +345,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 48",
+                  "bounds": "0 0 158 56",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_1_3_118x48",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -291,8 +357,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x48.png",
-                    "offImage": "clear_118x48.png",
+                    "onImage": "clear_158x48.png",
+                    "offImage": "clear_158x48.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -309,42 +375,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 48",
+                  "bounds": "0 56 158 48",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_2_3_118x48",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -353,8 +387,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_118x48.png",
-                    "offImage": "clear_118x48.png",
+                    "onImage": "clear_158x56.png",
+                    "offImage": "clear_158x56.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -371,7 +405,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 118 48",
+                  "bounds": "0 104 158 56",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -677,7 +711,7 @@
           }
         },
         {
-          "key": "segment_0_3_122x40",
+          "key": "switch_138x60_138x40_138x60",
           "value": {
             "version": 2,
             "actions": [
@@ -687,6 +721,13 @@
                 "handler": "Q-Link",
                 "handleName": "Data",
                 "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
               }
             ],
             "backgroundData": {
@@ -709,12 +750,40 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 138 160",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Button",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x40.png",
-                    "offImage": "clear_122x40.png",
+                    "onImage": "clear_138x60.png",
+                    "offImage": "clear_138x60.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -731,42 +800,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 40",
+                  "bounds": "0 0 138 60",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_1_3_122x40",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -775,8 +812,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x40.png",
-                    "offImage": "clear_122x40.png",
+                    "onImage": "clear_138x40.png",
+                    "offImage": "clear_138x40.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -793,42 +830,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 40",
+                  "bounds": "0 60 138 40",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_2_3_122x40",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -837,8 +842,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_122x40.png",
-                    "offImage": "clear_122x40.png",
+                    "onImage": "clear_138x60.png",
+                    "offImage": "clear_138x60.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -855,7 +860,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 122 40",
+                  "bounds": "0 100 138 60",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -863,7 +868,7 @@
           }
         },
         {
-          "key": "segment_0_3_85x40",
+          "key": "switch_104x60_104x40_104x60",
           "value": {
             "version": 2,
             "actions": [
@@ -873,6 +878,13 @@
                 "handler": "Q-Link",
                 "handleName": "Data",
                 "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
               }
             ],
             "backgroundData": {
@@ -895,12 +907,40 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 104 160",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Button",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x40.png",
-                    "offImage": "clear_85x40.png",
+                    "onImage": "clear_104x60.png",
+                    "offImage": "clear_104x60.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -917,42 +957,10 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 40",
+                  "bounds": "0 0 104 60",
                   "additionalInvalidatingHandles": []
                 }
-              }
-            ]
-          }
-        },
-        {
-          "key": "segment_1_3_85x40",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
               },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
               {
                 "version": 2,
                 "componentData": {
@@ -961,8 +969,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x40.png",
-                    "offImage": "clear_85x40.png",
+                    "onImage": "clear_104x40.png",
+                    "offImage": "clear_104x40.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -979,7 +987,37 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 40",
+                  "bounds": "0 60 104 40",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "clear_104x60.png",
+                    "offImage": "clear_104x60.png",
+                    "buttonId": 2,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 100 104 60",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -987,7 +1025,7 @@
           }
         },
         {
-          "key": "segment_2_3_85x40",
+          "key": "switch_144x60_144x40_144x60",
           "value": {
             "version": 2,
             "actions": [
@@ -997,6 +1035,13 @@
                 "handler": "Q-Link",
                 "handleName": "Data",
                 "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
               }
             ],
             "backgroundData": {
@@ -1019,12 +1064,100 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 144 160",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Button",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "clear_85x40.png",
-                    "offImage": "clear_85x40.png",
+                    "onImage": "clear_144x60.png",
+                    "offImage": "clear_144x60.png",
+                    "buttonId": 0,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 144 60",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "clear_144x40.png",
+                    "offImage": "clear_144x40.png",
+                    "buttonId": 1,
+                    "numButtonsInGroup": 3,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 60 144 40",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "clear_144x60.png",
+                    "offImage": "clear_144x60.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 3,
                     "handleName": "Data",
@@ -1041,7 +1174,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 85 40",
+                  "bounds": "0 100 144 60",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1307,7 +1440,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_2_96x48",
+                "type": "switch_158x80_158x80",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1324,43 +1457,11 @@
               },
               "bounds": {
                 "version": 2,
-                "acceptsHWFocus": "No",
+                "acceptsHWFocus": "Yes",
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "748 444 96 48",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_1_2_96x48",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 7"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "748 492 96 48",
+                "bounds": "720 412 158 160",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -1458,7 +1559,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_118x48",
+                "type": "switch_158x56_158x48_158x56",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -1475,75 +1576,11 @@
               },
               "bounds": {
                 "version": 2,
-                "acceptsHWFocus": "No",
+                "acceptsHWFocus": "Yes",
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1108 420 118 48",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_1_3_118x48",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 9"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "1108 468 118 48",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_2_3_118x48",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 9"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "1108 516 118 48",
+                "bounds": "1086 412 158 160",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3787,7 +3824,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_122x40",
+                "type": "switch_138x60_138x40_138x60",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3804,75 +3841,11 @@
               },
               "bounds": {
                 "version": 2,
-                "acceptsHWFocus": "No",
+                "acceptsHWFocus": "Yes",
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "200 432 122 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_1_3_122x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 18"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "200 472 122 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_2_3_122x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 18"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "200 512 122 40",
+                "bounds": "198 412 138 160",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -3970,7 +3943,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_85x40",
+                "type": "switch_104x60_104x40_104x60",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -3987,75 +3960,11 @@
               },
               "bounds": {
                 "version": 2,
-                "acceptsHWFocus": "No",
+                "acceptsHWFocus": "Yes",
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "360 432 85 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_1_3_85x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 19"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "360 472 85 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_2_3_85x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 19"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "360 512 85 40",
+                "bounds": "348 412 104 160",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
@@ -4153,7 +4062,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "segment_0_3_85x40",
+                "type": "switch_144x60_144x40_144x60",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -4170,75 +4079,11 @@
               },
               "bounds": {
                 "version": 2,
-                "acceptsHWFocus": "No",
+                "acceptsHWFocus": "Yes",
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "514 432 85 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_1_3_85x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 20"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "514 472 85 40",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 32"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "segment_2_3_85x40",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 20"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "514 512 85 40",
+                "bounds": "480 412 144 160",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 32"
                 ]
