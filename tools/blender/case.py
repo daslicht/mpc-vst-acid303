@@ -1,6 +1,6 @@
-"""The Acid-303 case in Blender (Cycles): a square-cornered box in silver-grey moulded plastic, as the 303's, with
-shallow moulded sections and a seam under the name strip, printed and aged. The controls are not modelled here: they
-are the 1.0.2 skin's own, laid on the render by tools/make_acid_skin.py.
+"""The Acid-303 case in Blender (Cycles): a square-cornered box in warm gold moulded plastic, as the 303's, with shallow
+moulded sections and a seam under the name strip, printed and aged. The controls are not modelled here: they are the
+1.0.2 skin's own, laid on the render by tools/make_acid_skin.py.
 
     blender -b --factory-startup -P case.py -- scene.json ink.png grime.png wear.png out.png samples scale
 
@@ -25,7 +25,7 @@ CHAMFER = 5.0       # the case's moulded edge, px
 BOX_DEPTH = 70.0
 WELL_DEPTH = 3.0    # the sections' step
 GRID = 1.5          # face mesh vertices per pixel
-PLASTIC = (0.865, 0.875, 0.890)     # silver grey, close to the 1.0.2 panel's tone (linear)
+PLASTIC = (1.00, 0.64, 0.21)        # warm gold, a satin brass tone (linear)
 
 
 def X(px): return (px - W / 2) / 100.0
@@ -66,10 +66,10 @@ ramp = nt.nodes.new("ShaderNodeValToRGB")
 nt.links.new(tc.outputs["Generated"], sep.inputs[0])
 nt.links.new(sep.outputs[2], ramp.inputs[0])
 el = ramp.color_ramp.elements
-el[0].position, el[0].color = 0.0, (0.02, 0.02, 0.022, 1)
-el[1].position, el[1].color = 1.0, (0.36, 0.37, 0.385, 1)
+el[0].position, el[0].color = 0.0, (0.02, 0.019, 0.018, 1)
+el[1].position, el[1].color = 1.0, (0.38, 0.36, 0.33, 1)
 e = el.new(0.55)
-e.color = (0.22, 0.22, 0.225, 1)
+e.color = (0.24, 0.225, 0.205, 1)
 nt.links.new(ramp.outputs[0], nt.nodes["Background"].inputs[0])
 
 
@@ -94,7 +94,7 @@ area("lip", (-2.0, -8.0, 0.8), 11.0, 45, size_y=1.2, at=(0, -3.0, -0.4))     # a
 
 # ------------------------------------------------------------------------------------------------ materials
 def case_plastic(name, printed):
-    """Silver-grey painted ABS: a satin finish with a faint metallic fleck and a fine moulded grain. With `printed`, the
+    """Warm-gold painted ABS: a satin finish with a faint metallic fleck and a fine moulded grain. With `printed`, the
     face: the ink texture covers the paint, then the dirt, then the scratches; vertex attributes mark the moulded edges,
     the section floors and the seam. Without it, the sides: the same plastic, soiled in patches."""
     m = bpy.data.materials.new(name)
@@ -192,7 +192,7 @@ def case_plastic(name, printed):
     L(picture(WEAR, data=True).outputs["Color"], marks.inputs[0])
     pale, dark, gloss = marks.outputs[0], marks.outputs[1], marks.outputs[2]
     edge_wear = math_("MULTIPLY", cut, rng(noise(14.0, 5), 0.0, 0.85, 0.46, 0.66))    # the moulded edges, rubbed pale
-    colour = mix(math_("MINIMUM", math_("ADD", math_("MULTIPLY", pale, 0.85), edge_wear), 1.0), colour, (0.80, 0.79, 0.74))
+    colour = mix(math_("MINIMUM", math_("ADD", math_("MULTIPLY", pale, 0.85), edge_wear), 1.0), colour, (0.88, 0.78, 0.52))
     colour = mix(math_("MULTIPLY", dark, 0.85), colour, (0.045, 0.036, 0.024))
     rough = math_("ADD", rough, math_("MULTIPLY", math_("SUBTRACT", gloss, 0.5), 0.55))
     rough = math_("SUBTRACT", rough, math_("MULTIPLY", cut, 0.12))
