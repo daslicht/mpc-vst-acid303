@@ -57,11 +57,11 @@ static const param_t PARAMS[] = {
 /* CC 20 + k sets parameter kCc20[k] */
 static const int kCc20[] = {1, 2, 3, 4, 5, 0, 6, 7, 8, 9};
 
-/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: preset buttons and the naming keyboard */
-static const char *const kLocalKeys[] = {"fav_add", "fav_del", "fav_name", "kb_open", "kb_1", "kb_2", "kb_3", "kb_4", "kb_5", "kb_6", "kb_7", "kb_8", "kb_9", "kb_0", "kb_q", "kb_w", "kb_e", "kb_r", "kb_t", "kb_y", "kb_u", "kb_i", "kb_o", "kb_p", "kb_a", "kb_s", "kb_d", "kb_f", "kb_g", "kb_h", "kb_j", "kb_k", "kb_l", "kb_z", "kb_x", "kb_c", "kb_v", "kb_b", "kb_n", "kb_m", "kb_dash", "kb_space", "kb_bksp", "kb_shift", "kb_cancel", "kb_save"};
-static const char *const kLocalNames[] = {"Save Preset", "Delete Preset", "Preset Name", "Keyboard", "Key 1", "Key 2", "Key 3", "Key 4", "Key 5", "Key 6", "Key 7", "Key 8", "Key 9", "Key 0", "Key Q", "Key W", "Key E", "Key R", "Key T", "Key Y", "Key U", "Key I", "Key O", "Key P", "Key A", "Key S", "Key D", "Key F", "Key G", "Key H", "Key J", "Key K", "Key L", "Key Z", "Key X", "Key C", "Key V", "Key B", "Key N", "Key M", "Key -", "Key Space", "Key Delete", "Key Shift", "Key Cancel", "Key Save"};
-#define NTOTAL 75
-static const int kFavAdd = 29, kFavDel = 30, kFavName = 31, kKbOpen = 32, kKbFirst = 33, kKbCount = 42;
+/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: preset buttons, the naming keyboard and the skin choice */
+static const char *const kLocalKeys[] = {"fav_add", "fav_del", "fav_name", "kb_open", "kb_1", "kb_2", "kb_3", "kb_4", "kb_5", "kb_6", "kb_7", "kb_8", "kb_9", "kb_0", "kb_q", "kb_w", "kb_e", "kb_r", "kb_t", "kb_y", "kb_u", "kb_i", "kb_o", "kb_p", "kb_a", "kb_s", "kb_d", "kb_f", "kb_g", "kb_h", "kb_j", "kb_k", "kb_l", "kb_z", "kb_x", "kb_c", "kb_v", "kb_b", "kb_n", "kb_m", "kb_dash", "kb_space", "kb_bksp", "kb_shift", "kb_cancel", "kb_save", "skin"};
+static const char *const kLocalNames[] = {"Save Preset", "Delete Preset", "Preset Name", "Keyboard", "Key 1", "Key 2", "Key 3", "Key 4", "Key 5", "Key 6", "Key 7", "Key 8", "Key 9", "Key 0", "Key Q", "Key W", "Key E", "Key R", "Key T", "Key Y", "Key U", "Key I", "Key O", "Key P", "Key A", "Key S", "Key D", "Key F", "Key G", "Key H", "Key J", "Key K", "Key L", "Key Z", "Key X", "Key C", "Key V", "Key B", "Key N", "Key M", "Key -", "Key Space", "Key Delete", "Key Shift", "Key Cancel", "Key Save", "Skin"};
+#define NTOTAL 76
+static const int kFavAdd = 29, kFavDel = 30, kFavName = 31, kKbOpen = 32, kKbFirst = 33, kKbCount = 42, kSkin = 75;
 static const int kFavSlots = 64, kFavNameMax = 20;
 /* the character keys from kKbFirst, in this order; then space, delete, shift, cancel, save */
 static const char kKbChars[] = "1234567890QWERTYUIOPASDFGHJKLZXCVBNM-";

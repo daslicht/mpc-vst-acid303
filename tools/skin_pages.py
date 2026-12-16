@@ -13,11 +13,13 @@ from local_params import FAV_NAME_MAX, KB_CHARS, KB_KEYS
 
 NAME = ("ACID", "303")
 NAME_FIELD = (440, 46, 880, 96)     # the typed name on the keyboard page
+RIGHT = 1218                        # right edge of the top band's printing (the tagline)
+SKIN_SWITCH = (72, 26, 14, 28)      # GOLD / SILVER keycaps: w, h, label size, y centre; right-aligned with the tagline
 
 
 def logo(p, sub):
     p.wordmark(60, 66, NAME, 46)
-    p.text(1218, 67, sub, 19, "Bold", p.DIM, "rm")
+    p.text(RIGHT, 67, sub, 19, "Bold", p.DIM, "rm")
     p.text(640, 35, "USER PRESET", 15)
     p.button("fav_add", 565, 72, "SAVE", 120, 34)
     p.button("fav_del", 715, 72, "DELETE", 120, 34)
@@ -41,13 +43,13 @@ def tb303(p):
     for x0, x1 in ((712, 886), (898, 1066), (1078, 1252)):
         p.well(x0, 354, x1, 578)
     p.header(799, 384, 150, "WAVE")
-    p.switch("waveform", 782, y, 2, reach=62, row_h=48)
+    p.switch("waveform", 782, y, 2, row_h=48, touch=(720, 878), top=412, bottom=572)
     p.saw_icon(828, y - 28)
     p.square_icon(828, y + 28)
     p.header(982, 384, 144, "ACCENT")
     p.key("accent_hold", 982, y, "HOLD")
     p.header(1165, 384, 150, "QUALITY")
-    p.switch("quality", 1142, y, 3, ["HQ", "AUTO", "ECO"], label_dx=36, row_h=48)
+    p.switch("quality", 1142, y, 3, ["HQ", "AUTO", "ECO"], label_dx=36, row_h=48, touch=(1086, 1244), top=412, bottom=572)
     p.qlinks((["cutoff", "resonance", "env_mod", "decay"], (30, 128, 696, 330)),
              (["accent", "tune", "volume"], (716, 128, 1248, 330)),
              (["distortion", "dist_drive", "dist_tone", "dist_level"], (30, 358, 696, 576)),
@@ -73,10 +75,13 @@ def devil_fish(p):
     for x0, x1 in ((26, 182), (192, 462), (472, 632), (642, 1024), (1040, 1252)):
         p.well(x0, 354, x1, 578)
     p.knob("slide_time", 100, y, 46, "SLIDE TIME", name_dy=-82)
-    p.switch("sweep_speed", 288, y, 3, ["FAST", "NORM", "SLOW"], label_dx=34, label_side="l", name="SWEEP\nSPEED", name_dy=-62, row_h=40)
-    p.switch("accent_sweep", 394, y, 3, ["2", "1", "0"], label_dx=34, name="ACCENT\nSWEEP", name_dy=-62, row_h=40)
+    p.switch("sweep_speed", 288, y, 3, ["FAST", "NORM", "SLOW"], label_dx=34, label_side="l", name="SWEEP\nSPEED", name_dy=-62, row_h=40,
+             touch=(198, 336), top=412, bottom=572)
+    p.switch("accent_sweep", 394, y, 3, ["2", "1", "0"], label_dx=34, name="ACCENT\nSWEEP", name_dy=-62, row_h=40,
+             touch=(348, 452), top=412, bottom=572)
     p.text(394, y + 64, "1, 0: HI RES", 14, "SemiBold", p.DIM)
-    p.switch("muffler", 548, y, 3, ["2", "1", "0"], label_dx=34, name="MUFFLER", name_dy=-62, row_h=40)
+    p.switch("muffler", 548, y, 3, ["2", "1", "0"], label_dx=34, name="MUFFLER", name_dy=-62, row_h=40,
+             touch=(480, 624), top=412, bottom=572)
     p.header(833, 384, 260, "DEVIL FISH")
     p.key("devil_fish", 833, y, "ON")
     p.header(1146, 384, 180, "VOLUME")
@@ -94,7 +99,7 @@ def keyboard(p):
     x0, y0, x1, y1 = NAME_FIELD
     p.text((x0 + x1) / 2, 28, "PRESET NAME", 15)
     p.header((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, "", h=y1 - y0)
-    p.text(1218, 72, "MAX %d CHARACTERS" % FAV_NAME_MAX, 16, "SemiBold", p.DIM, "rm")
+    p.text(RIGHT, 72, "MAX %d CHARACTERS" % FAV_NAME_MAX, 16, "SemiBold", p.DIM, "rm")
     p.well(26, 124, 1252, 578)
     kw, kh, pitch, row = 92, 72, 104, 86
     keys = dict(zip(KB_CHARS, (k for k, _ in KB_KEYS)))

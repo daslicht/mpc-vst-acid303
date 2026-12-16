@@ -126,12 +126,17 @@ class Page:
         angle = -SWEEP / 2 + SWEEP * int(round(self.values[key] * (v1.FRAMES - 1))) / (v1.FRAMES - 1)   # a film-strip frame
         self.scene["knobs"].append({"key": key, "x": cx, "y": cy, "r": r, "angle": angle})
 
-    def switch(self, key, cx, cy, n, labels=None, label_dx=34, name=None, name_dy=-78, label_side="r", reach=None, row_h=None):
+    def switch(self, key, cx, cy, n, labels=None, label_dx=34, name=None, name_dy=-78, label_side="r", reach=None, row_h=None,
+               touch=None, top=None, bottom=None):
         """reach: how far the touch area runs to the labels' side (from the labels' width when not given). row_h: height of
-        one touch row in pixels (44 for two positions, 32 for three when not given)."""
-        if reach is None:
+        one touch row in pixels (44 for two positions, 32 for three when not given). touch: (x0, x1) of the touch area,
+        when not taken from the labels' reach. top / bottom: extend the first / last touch row out to this y; the
+        borders between the rows stay those of the equal rows."""
+        if reach is None and touch is None:
             reach = label_dx + 8 + max(font(15).getlength(s) / TS for s in labels) if labels else 34
-        touch = [cx - 34, cx + max(34, reach)] if label_side == "r" else [cx - max(34, reach), cx + 34]
+        if touch is None:
+            touch = [cx - 34, cx + max(34, reach)] if label_side == "r" else [cx - max(34, reach), cx + 34]
+        touch = [int(touch[0]), int(round(touch[1]))]
         if labels:
             ys = [cy - 30, cy, cy + 30] if n == 3 else [cy - 26, cy + 26]
             for y, s in zip(ys, labels):
@@ -141,8 +146,16 @@ class Page:
             for i, ln in enumerate(name.split("\n")[::-1]):
                 self.text(cx, cy + name_dy - i * 19, ln, 17)
         position = int(round(self.values[key] * (n - 1)))
-        self.scene["switches"].append({"key": key, "x": cx, "y": cy, "n": n, "position": position, "row_h": row_h or (44 if n == 2 else 32),
-                                       "touch": [int(touch[0]), int(round(touch[1]))]})
+        row_h = row_h or (44 if n == 2 else 32)
+        y0 = cy - n * row_h // 2 if top is None else top
+        y1 = cy - n * row_h // 2 + n * row_h if bottom is None else bottom
+        rows, y = [], y0
+        for i in range(1, n):
+            b = cy + (2 * i - n) * row_h // 2
+            rows.append([touch[0], y, touch[1] - touch[0], b - y])
+            y = b
+        rows.append([touch[0], y, touch[1] - touch[0], y1 - y])
+        self.scene["switches"].append({"key": key, "x": cx, "y": cy, "n": n, "position": position, "rows": rows})
 
     def key(self, key, cx, cy, label, w=104, h=40):
         self.scene["keys"].append({"key": key, "x": cx, "y": cy, "w": w, "h": h, "label": label, "on": self.values[key] >= 0.5})

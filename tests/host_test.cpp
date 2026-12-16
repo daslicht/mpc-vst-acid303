@@ -184,7 +184,7 @@ static void testIdentity(const std::string& data)
     CHECK(text(e, effGetEffectName, 0) == AC_EXPECT_NAME, "name \"%s\"", text(e, effGetEffectName, 0).c_str());
     CHECK(text(e, effGetVendorString, 0) == id["vendor"], "vendor");
     const int released = std::stoi(id["params"]);
-    CHECK(released == 24 && e->numParams == NTOTAL && NPARAMS == released + 5 && NTOTAL == NPARAMS + 46, "%d parameters", e->numParams);
+    CHECK(released == 24 && e->numParams == NTOTAL && NPARAMS == released + 5 && NTOTAL == NPARAMS + 47, "%d parameters", e->numParams);
     CHECK(e->numInputs == 0 && e->numOutputs == 2, "channels");
     CHECK(std::stoi(id["programs"]) == 0 && e->numPrograms == kFactory + kFavSlots, "%d programs", e->numPrograms);   // new in 2.0
     CHECK((e->flags & effFlagsIsSynth) && (e->flags & effFlagsProgramChunks) && (e->flags & effFlagsCanReplacing), "flags %x", e->flags);
@@ -696,6 +696,21 @@ static void testPresets()
     std::printf("== factory presets\n");
     const std::string file = g_folder + "/acid303-presets.dat";
     std::remove(file.c_str());
+    {
+        AEffect* e = open();
+        const int skin = local("skin");
+        CHECK(disp(e, skin) == "GOLD", "the skin starts GOLD (%s)", disp(e, skin).c_str());
+        e->setParameter(e, skin, 1.f);
+        ac_dbg_tick(e);
+        CHECK(e->getParameter(e, skin) == 1.f && disp(e, skin) == "SILVER", "the skin choice is a setting (%s)", disp(e, skin).c_str());
+        pick(e, 1);
+        CHECK(e->getParameter(e, skin) == 1.f, "a preset leaves it");
+        const auto saved = chunk(e);
+        AEffect* f = open();
+        setChunk(f, saved);
+        CHECK(f->getParameter(f, skin) == 1.f, "a saved state restores it");
+        close(e); close(f);
+    }
     {
         AEffect* e = open();
         for (int p = 0; p < kFactory; p++) CHECK(progName(e, p) == kFactoryPresets[p].name, "program %d is %s", p, progName(e, p).c_str());

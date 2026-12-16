@@ -101,7 +101,8 @@ public:
         {
             const char *key = kLocalKeys[i - NPARAMS], *name = kLocalNames[i - NPARAMS];
             mpc::Param p = i == kKbOpen ? mpc::choiceParam(key, name, {"OFF", "ON"}, 0)
-                                        : mpc::intParam(key, name, 0, i == kFavName ? 1023 : 1, 0);
+                          : i == kSkin ? mpc::choiceParam(key, name, {"GOLD", "SILVER"}, 0)
+                                       : mpc::intParam(key, name, 0, i == kFavName ? 1023 : 1, 0);
             p.automatable = false;
             addParam(p);
         }
@@ -206,7 +207,7 @@ public:
             out = kbName_ + "_";
             return true;
         }
-        if (index >= NPARAMS && index != kKbOpen)
+        if (index >= NPARAMS && index != kKbOpen && index != kSkin)
         {
             out.clear();
             return true;
@@ -353,7 +354,7 @@ private:
     // A preset button or a key (parameter thread). Momentary: the worker puts it back to 0.
     void pressed(int index, float plain)
     {
-        if (index == kFavName || index == kKbOpen) return; // the plugin's own
+        if (index == kFavName || index == kKbOpen || index == kSkin) return; // the plugin's own, or a setting (not a key)
         const int local = index - NPARAMS;
         if (plain < 0.5f)
         {
