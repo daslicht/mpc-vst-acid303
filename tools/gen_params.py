@@ -52,12 +52,13 @@ def main():
             "static const int kCc20[] = {%s};" % ", ".join(str(keys.index(k)) for k in CC20), ""]
     local = [k for k, _ in LOCAL]
     index = {k: len(spec) + i for i, k in enumerate(local)}
-    out += ["/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: preset buttons and the naming keyboard */",
+    out += ["/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: preset buttons, the naming keyboard and the skin choice */",
             "static const char *const kLocalKeys[] = {%s};" % ", ".join(map(c_str, local)),
             "static const char *const kLocalNames[] = {%s};" % ", ".join(c_str(n) for _, n in LOCAL),
             "#define NTOTAL %d" % (len(spec) + len(LOCAL)),
-            "static const int kFavAdd = %d, kFavDel = %d, kFavName = %d, kKbOpen = %d, kKbFirst = %d, kKbCount = %d;" % (
-                index["fav_add"], index["fav_del"], index["fav_name"], index["kb_open"], index[KB_KEYS[0][0]], len(KB_KEYS)),
+            "static const int kFavAdd = %d, kFavDel = %d, kFavName = %d, kKbOpen = %d, kKbFirst = %d, kKbCount = %d, kSkin = %d;" % (
+                index["fav_add"], index["fav_del"], index["fav_name"], index["kb_open"], index[KB_KEYS[0][0]], len(KB_KEYS),
+                index["skin"]),
             "static const int kFavSlots = %d, kFavNameMax = %d;" % (FAV_SLOTS, FAV_NAME_MAX),
             "/* the character keys from kKbFirst, in this order; then space, delete, shift, cancel, save */",
             "static const char kKbChars[] = %s;" % c_str(KB_CHARS),

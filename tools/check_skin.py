@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Offline check of the skin: its radio switches against vst/params.json, and its generator output against a golden list.
+"""Offline check of the skin: its radio switches against vst/params.json and the local choices (tools/local_params.py),
+and its generator output against a golden list.
 
 Switches: every radio group in skins/TUI.json (Button entries with numButtonsInGroup > 1, bound to a Parameter N) must
 name a parameter that has options, must cover the buttons 0 .. N-1 once each, and N must equal the parameter's option
@@ -28,6 +29,8 @@ import json
 import os
 import sys
 
+from local_params import LOCAL_OPTIONS
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 GOLDEN = os.path.join(ROOT, "tools", "skin_golden.json")
 
@@ -41,26 +44,28 @@ def param_index(handle):
 
 
 def buttons(tui, defs):
-    """(handle, buttonId, numButtonsInGroup) for every Button under the tabs, resolving handle remapping and local components."""
+    """(handle, buttonId, numButtonsInGroup, placed entry id) for every Button under the tabs, resolving handle
+    remapping and local components."""
     out = []
 
-    def walk(entry, remap, depth):
+    def walk(entry, remap, depth, placed):
         data = entry["componentData"]
         typ = data["type"]
         local = dict(remap)                             # handles the parent scope already maps stay mapped
         for r in entry.get("handle remapping", {}).get("map", []):
             local[r["key"]] = remap.get(r["value"], r["value"])
+        placed = placed or entry
         if typ == "Button":
             bd = data["data"]
             handle = local.get(bd.get("handleName", "Data"), bd.get("handleName", "Data"))
-            out.append((handle, bd.get("buttonId", 1), bd.get("numButtonsInGroup", 1)))
+            out.append((handle, bd.get("buttonId", 1), bd.get("numButtonsInGroup", 1), id(placed)))
         elif typ in defs and depth < 8:
             for child in defs[typ]["componentsData"]:
-                walk(child, local, depth + 1)
+                walk(child, local, depth + 1, placed)
 
     for tab in tui["pageData"]["tabs"]:
         for entry in tab["componentDefinition"]["componentsData"]:
-            walk(entry, {}, 0)
+            walk(entry, {}, 0, None)
     return out
 
 
@@ -180,10 +185,10 @@ def check(skins_dir):
             errors.append("replacementStrings: %s listed twice" % key)
         strings[key] = r.get("value")
 
-    groups = {}                                         # handle -> [(buttonId, numButtonsInGroup)] of its radio buttons
-    for handle, button_id, n in buttons(tui, defs):
+    groups = {}                                         # (handle, placed entry id) -> [(buttonId, numButtonsInGroup)]
+    for handle, button_id, n, placed in buttons(tui, defs):
         if n > 1:                                       # n == 1 is a toggle, not a radio group
-            groups.setdefault(handle, []).append((button_id, n))
+            groups.setdefault((handle, placed), []).append((button_id, n))
     overlay_ok = lambda name: any(c["componentData"]["type"] == "MenuOverlay"
                                   for c in defs.get(name, {}).get("componentsData", []))
     for handle, placed, definition in focusable_groups(tui, defs):
@@ -211,28 +216,33 @@ def check(skins_dir):
         i = param_index(handle)
         return (i is None, i if i is not None else 0, str(handle))
 
-    for handle in sorted(set(groups) | set(strings), key=order):
+    for (handle, _), buttons_ in sorted(groups.items(), key=lambda kv: order(kv[0][0])):
         i = param_index(handle)
         if i is None or i >= len(lock):
             errors.append("%s: not a parameter of this plugin (it has %d parameters)" % (handle, len(lock)))
             continue
         name = lock[i]
-        opts = list(by_key.get(name, {}).get("options") or [])
-        if handle in groups:
-            got = sorted(groups[handle])
-            if not opts:
-                errors.append("%s (%s): radio group %s, but the parameter has no options" % (handle, name, got))
-            elif [b for b, _ in got] != list(range(len(opts))) or any(m != len(opts) for _, m in got):
-                errors.append("%s (%s): radio buttons %s, numButtonsInGroup %d; the parameter has %d options"
-                              % (handle, name, [b for b, _ in got], max(m for _, m in got), len(opts)))
-            if handle not in strings:
-                errors.append("%s (%s): radio group has no replacementStrings entry" % (handle, name))
-        if handle in strings:
-            value = strings[handle]
-            if not opts:
-                errors.append("replacementStrings %s (%s): the parameter has no options" % (handle, name))
-            elif not isinstance(value, list) or value != opts:
-                errors.append("replacementStrings %s (%s): %r, the parameter's options are %r" % (handle, name, value, opts))
+        opts = list(by_key.get(name, {}).get("options") or LOCAL_OPTIONS.get(name, []))
+        got = sorted(buttons_)
+        if not opts:
+            errors.append("%s (%s): radio group %s, but the parameter has no options" % (handle, name, got))
+        elif [b for b, _ in got] != list(range(len(opts))) or any(m != len(opts) for _, m in got):
+            errors.append("%s (%s): radio buttons %s, numButtonsInGroup %d; the parameter has %d options"
+                          % (handle, name, [b for b, _ in got], max(m for _, m in got), len(opts)))
+        if handle not in strings:
+            errors.append("%s (%s): radio group has no replacementStrings entry" % (handle, name))
+    for handle in sorted(strings, key=order):
+        i = param_index(handle)
+        if i is None or i >= len(lock):
+            errors.append("%s: not a parameter of this plugin (it has %d parameters)" % (handle, len(lock)))
+            continue
+        name = lock[i]
+        opts = list(by_key.get(name, {}).get("options") or LOCAL_OPTIONS.get(name, []))
+        value = strings[handle]
+        if not opts:
+            errors.append("replacementStrings %s (%s): the parameter has no options" % (handle, name))
+        elif not isinstance(value, list) or value != opts:
+            errors.append("replacementStrings %s (%s): %r, the parameter's options are %r" % (handle, name, value, opts))
 
     golden_count = check_golden(skins_dir, errors)
 
@@ -240,9 +250,10 @@ def check(skins_dir):
         for e in errors:
             print("FAIL   " + e)
         return False
+    handles = sorted({h for h, _ in groups}, key=order)
     print("OK     TUI.json: %d radio switches, each focusable (invisible Focus child, Enter opens the MenuOverlay) and with a"
           " replacementStrings entry matching its options (%s)"
-          % (len(groups), ", ".join("%s: %d" % (h, len(strings[h])) for h in sorted(groups, key=order))))
+          % (len(groups), ", ".join("%s: %d" % (h, len(strings[h])) for h in handles)))
     print("OK     golden: %d generator files match tools/skin_golden.json (rendered bg_*.png and browser_images/soundsmode.png not hashed)"
           % golden_count)
     return True

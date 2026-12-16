@@ -711,6 +711,126 @@
           }
         },
         {
+          "key": "skin_switch",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 164 38",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "btn_skin_gold_on.png",
+                    "offImage": "btn_skin_gold_off.png",
+                    "buttonId": 0,
+                    "numButtonsInGroup": 2,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 82 38",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "btn_skin_silver_on.png",
+                    "offImage": "btn_skin_silver_off.png",
+                    "buttonId": 1,
+                    "numButtonsInGroup": 2,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "82 0 82 38",
+                  "additionalInvalidatingHandles": []
+                }
+              }
+            ]
+          }
+        },
+        {
           "key": "switch_138x60_138x40_138x60",
           "value": {
             "version": 2,
@@ -1319,6 +1439,13 @@
           "1",
           "0"
         ]
+      },
+      {
+        "key": "Parameter 75",
+        "value": [
+          "GOLD",
+          "SILVER"
+        ]
       }
     ],
     "info": {
@@ -1374,7 +1501,38 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "0 0 1280 628",
-                "additionalInvalidatingHandles": []
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/0/2/Parameter 75"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "bg_silver",
+                "type": "Image",
+                "data": {
+                  "version": 2,
+                  "imageType": "Regular",
+                  "colour": "0",
+                  "image": "bg_303_silver.png"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "0 0 1280 628",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/1/2/Parameter 75"
+                ]
               }
             },
             {
@@ -2048,6 +2206,38 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "",
+                "type": "skin_switch",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 75"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1059 9 164 38",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/0/2/Parameter 32"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "kb panel",
                 "type": "Image",
                 "data": {
@@ -2069,7 +2259,38 @@
                 "boundsType": "Absolute",
                 "bounds": "0 0 1280 628",
                 "additionalInvalidatingHandles": [
-                  "IndexedEnabling/1/2/Parameter 32"
+                  "IndexedEnabling/1/2/Parameter 32",
+                  "IndexedEnabling/0/2/Parameter 75"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "kb panel silver",
+                "type": "Image",
+                "data": {
+                  "version": 2,
+                  "imageType": "Regular",
+                  "colour": "0",
+                  "image": "bg_keyboard_silver.png"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "0 0 1280 628",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/1/2/Parameter 32",
+                  "IndexedEnabling/1/2/Parameter 75"
                 ]
               }
             },
@@ -3729,7 +3950,38 @@
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
                 "bounds": "0 0 1280 628",
-                "additionalInvalidatingHandles": []
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/0/2/Parameter 75"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "bg_silver",
+                "type": "Image",
+                "data": {
+                  "version": 2,
+                  "imageType": "Regular",
+                  "colour": "0",
+                  "image": "bg_devil_fish_silver.png"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "0 0 1280 628",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/1/2/Parameter 75"
+                ]
               }
             },
             {
@@ -4487,6 +4739,38 @@
               "version": 2,
               "componentData": {
                 "version": 1,
+                "name": "",
+                "type": "skin_switch",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 75"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1059 9 164 38",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/0/2/Parameter 32"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
                 "name": "kb panel",
                 "type": "Image",
                 "data": {
@@ -4508,7 +4792,38 @@
                 "boundsType": "Absolute",
                 "bounds": "0 0 1280 628",
                 "additionalInvalidatingHandles": [
-                  "IndexedEnabling/1/2/Parameter 32"
+                  "IndexedEnabling/1/2/Parameter 32",
+                  "IndexedEnabling/0/2/Parameter 75"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "kb panel silver",
+                "type": "Image",
+                "data": {
+                  "version": 2,
+                  "imageType": "Regular",
+                  "colour": "0",
+                  "image": "bg_keyboard_silver.png"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "0 0 1280 628",
+                "additionalInvalidatingHandles": [
+                  "IndexedEnabling/1/2/Parameter 32",
+                  "IndexedEnabling/1/2/Parameter 75"
                 ]
               }
             },

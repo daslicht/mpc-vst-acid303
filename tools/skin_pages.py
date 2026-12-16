@@ -13,11 +13,13 @@ from local_params import FAV_NAME_MAX, KB_CHARS, KB_KEYS
 
 NAME = ("ACID", "303")
 NAME_FIELD = (440, 46, 880, 96)     # the typed name on the keyboard page
+RIGHT = 1218                        # right edge of the top band's printing (the tagline)
+SKIN_SWITCH = (72, 26, 14, 28)      # GOLD / SILVER keycaps: w, h, label size, y centre; right-aligned with the tagline
 
 
 def logo(p, sub):
     p.wordmark(60, 66, NAME, 46)
-    p.text(1218, 67, sub, 19, "Bold", p.DIM, "rm")
+    p.text(RIGHT, 67, sub, 19, "Bold", p.DIM, "rm")
     p.text(640, 35, "USER PRESET", 15)
     p.button("fav_add", 565, 72, "SAVE", 120, 34)
     p.button("fav_del", 715, 72, "DELETE", 120, 34)
@@ -97,7 +99,7 @@ def keyboard(p):
     x0, y0, x1, y1 = NAME_FIELD
     p.text((x0 + x1) / 2, 28, "PRESET NAME", 15)
     p.header((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, "", h=y1 - y0)
-    p.text(1218, 72, "MAX %d CHARACTERS" % FAV_NAME_MAX, 16, "SemiBold", p.DIM, "rm")
+    p.text(RIGHT, 72, "MAX %d CHARACTERS" % FAV_NAME_MAX, 16, "SemiBold", p.DIM, "rm")
     p.well(26, 124, 1252, 578)
     kw, kh, pitch, row = 92, 72, 104, 86
     keys = dict(zip(KB_CHARS, (k for k, _ in KB_KEYS)))
