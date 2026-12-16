@@ -26,7 +26,7 @@ other software.
 
 ## New in 2.0
 
-- **A new skin:** an aged, silver-grey 303-style case, the same knobs and red keys, metal toggle switches.
+- **A new skin:** an aged, warm gold 303-style case, the same knobs and red keys, metal toggle switches.
 - **Distortion**, modelled on the circuit of the Boss DS-1, stage by stage.
 - **Presets:** 24 factory sounds, and your own, saved with an on-screen keyboard into MPC's PRESET menu.
 - **SUB OSC is one knob** (0 is off). The **VCO OFF** switch is gone.

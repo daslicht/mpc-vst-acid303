@@ -4,7 +4,7 @@ Acid-303 now runs on Akai's MPC Plugin SDK, with a new skin, a distortion and pr
 voice and the same plugin (name, id and parameter numbers), so projects saved with 1.x open in it. Install it over 1.x.
 
 **New**
-- **A new skin:** an aged silver-grey 303-style case, the same knobs and red keys, metal toggle switches.
+- **A new skin:** an aged warm gold 303-style case, the same knobs and red keys, metal toggle switches.
 - **Distortion**, modelled on the circuit of the Boss DS-1: ON, DIST, TONE, LEVEL. DIST runs from nearly clean to heavy
   at about the same loudness.
 - **VOLUME is the master volume**, after the distortion. It is on both tabs.
